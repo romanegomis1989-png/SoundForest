@@ -16,8 +16,6 @@ class SonController extends Controller
     public function index()
     {
         $sons = Son::All();
-        //return response()->json($sons);
-
         return SonResource::collection($sons);
     }
 

@@ -16,8 +16,6 @@ class UserController extends Controller
     public function index()
     {
         $users = User::All();
-        //return response()->json($users);
-
         return UserResource::collection($users);
     }
 
@@ -28,19 +26,18 @@ class UserController extends Controller
     {
 
         try {
-        // Validation des données en entrée
-        $valide = $request->validate([
-            'name' => 'required|string|max:255',
-            'prenom' => 'nullable|string|max:255',
-            'pseudo' => 'nullable|string|max:255',
-            'email' => 'required|email|max:255',
-            'password' => 'required|string|max:255'
-        ]);
+            // Validation des données en entrée
+            $valide = $request->validate([
+                'name' => 'required|string|max:255',
+                'prenom' => 'nullable|string|max:255',
+                'pseudo' => 'nullable|string|max:255',
+                'email' => 'required|email|max:255',
+                'password' => 'required|string|max:255'
+            ]);
         
+            User::create($valide);
 
-        User::create($valide);
-
-        return response()->json(['message' => "L'utilisateur '$request->name' a bien été créé"], 201);
+            return response()->json(['message' => "L'utilisateur '$request->name' a bien été créé"], 201);
 
         }
         catch (Exception $e) {
