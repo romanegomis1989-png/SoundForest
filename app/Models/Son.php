@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 
 class Son extends Model
 {
-
+    protected $fillable = ['nom', 'description', 'url', 'format', 'duree', 'style_id', 'ambiance_id', 'user_id'];
     public static function formats(): Collection
     {
         return static::query()

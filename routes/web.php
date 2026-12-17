@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\QuiSommesNousController;
 use App\Http\Controllers\FavoriController;
+use App\Http\Controllers\AmbianceController;
 
 //Accès à la racine de l'application
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -26,6 +27,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/ambiances', [AmbianceController::class, 'index'])->name('ambiances.index');
+    Route::get('/ambiances/ajout', [AmbianceController::class, 'ajouter'])->name('ambiances.ajouter');
+    Route::post('/ambiances', [AmbianceController::class, 'enregistrer'])->name('ambiances.enregistrer');
+    Route::get('/ambiances/modif', [AmbianceController::class, 'modifier'])->name('ambiances.modifier');
+    Route::get('/ambiances/', [AmbianceController::class, 'mettreAJour'])->name('ambiances.mettreAJour');
+    Route::get('/ambiances/suppr', [AmbianceController::class, 'supprimer'])->name('ambiances.supprimer');
+    Route::delete('/ambiances/', [AmbianceController::class, 'effacer'])->name('ambiances.effacer');
 });
 
 require __DIR__.'/auth.php';

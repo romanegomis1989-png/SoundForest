@@ -24,6 +24,12 @@
                         {{ __('Test') }}
                     </x-nav-link>
 
+                    @auth
+                        <x-nav-link :href="route('ambiances.index')" :active="request()->routeIs('ambiances')">
+                            {{ __('Ambiances') }}
+                        </x-nav-link>
+                    @endauth
+
                     <x-nav-link :href="route('qui-sommes-nous')" :active="request()->routeIs('qui-sommes-nous')">
                         {{ __('Qui sommes-nous ?') }}
                     </x-nav-link>
